@@ -1,0 +1,21 @@
+services:
+  lab:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:8081:8081"
+    environment:
+      NIGHTJAR_SENSOR_HOST: "0.0.0.0"
+      NIGHTJAR_CONSOLE_HOST: "0.0.0.0"
+    volumes:
+      - events:/var/lib/nightjar
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    init: true
+volumes:
+  events:

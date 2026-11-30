@@ -1,0 +1,14 @@
+.git
+.github
+.venv
+**/__pycache__
+instance
+*.sqlite*
+*.db*
+*.log
+.env*
+exports
+*.csv
+tests
+docs
+tools
