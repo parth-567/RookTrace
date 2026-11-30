@@ -42,14 +42,6 @@ Keep that terminal running. Open a second terminal in the same project folder to
 
 The key persists across restarts. Both listeners bind to loopback by default. Press Ctrl+C in the first terminal to stop the lab. If a port is occupied, run `python -m rooktrace --sensor-port 8180 --console-port 8181` with your virtual-environment interpreter. Use `--data DIRECTORY` with both the run and key commands to select another data directory. Keep that directory outside your Git checkout if you customize it.
 
-## A two-minute viva demonstration
-
-1. Open the analyst console and select **Live sensor**. Note the initial event count.
-2. Open the decoy in another tab. Submit the empty sign-in form five times within one minute. The service denies each attempt.
-3. Return to **Overview**. It refreshes every eight seconds while visible. Open **Event log**, set **Category** to **Brute force**, then select an event. Its evidence explains the 60-second rule.
-4. Select **View source timeline**. On a fresh lab, the first four submissions appear as low-severity login attempts and the fifth as high severity, all in one session. An ordinary page visit or browser icon request can also appear.
-5. Switch to **Sample dataset** to show the other signatures and historical sessions. **Last 7 days** contains 170 generated HTTP interactions. **Export CSV** downloads the selected window. On the Event log it also respects the category and severity filters.
-
 ### Explore the capture
 
 - **Traffic dial.** Midnight sits at the top of the 24-hour face, with 06:00 on the right. Raised crimson bars show request volume, the silver middle ring shows rule matches, and diamonds mark hours with high-severity activity. Adjust **Tilt** from 0° to 50°. The one-hour face starts at minute zero and the seven-day face starts at Monday midnight.
@@ -104,31 +96,3 @@ docker compose exec lab python -m rooktrace key
 
 Open the same two local URLs. The container runs as a non-root user, its root filesystem is read-only, and a named volume holds SQLite. The host publishes both ports on loopback. If you move an existing Compose lab into a newly named folder, pass its previous project name with `docker compose -p <previous-name>` to reuse its events volume. Use `docker compose down` to stop it and retain the volume. The Python launch path was exercised end to end. The Compose YAML was validated separately.
 
-## Upload to GitHub
-
-**Using the website.** Start from a freshly extracted copy. Create an empty repository named `rooktrace` or another name you prefer. On the empty repository page choose **uploading an existing file**. In an initialized repository choose **Add file → Upload files**. Drag in the extracted project contents, including the dot-prefixed files and the `.github` folder. Keep `README.md` at the repository root. Commit the upload. A private repository works for examiner-only access. [Create a repository](https://github.com/new) · [GitHub file-upload guide](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)
-
-**Using Git and the GitHub CLI.** These commands create a new private repository in the signed-in account and push the source. Run them from the extracted project root. Git uses the author name and email from your local Git configuration.
-
-```bash
-git init -b main
-git add .
-git status --short
-git commit -m "Add Rooktrace web honeypot and monitoring console"
-gh auth login
-gh repo create rooktrace --private --source=. --remote=origin --push
-```
-
-Use either upload method. The included GitHub Actions workflow runs the Python tests on pushes and pull requests. Keep the generated `instance/` directory, operator key, live CSV exports, and virtual environment local. The provided ignore rules cover the default paths. Run the live sensor on your machine or an isolated lab VM. GitHub Pages serves static web content. [GitHub CLI repository creation](https://cli.github.com/manual/gh_repo_create) · [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
-
-## Reproduce the evaluation
-
-Using your virtual-environment interpreter from the project root, run the following.
-
-```bash
-python -m unittest discover -s tests -v
-python tools/measure_capture.py
-python tools/build_sample.py
-```
-
-The first command tests the request lifecycle, access controls, rules, session boundaries, concurrent captures, filtering, export, and the actual HTTP listeners. The second measures local capture latency with a temporary database. The third rebuilds the synthetic dataset from local in-process requests. The detector makes no outbound requests. The runbook includes thresholds, observed results, scope, and interpretation limits. [Evaluation and viva notes](docs/evaluation.md)
