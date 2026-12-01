@@ -2,7 +2,7 @@
   <img src="logo.svg" alt="Rooktrace Logo" width="96" height="96" />
   <h1>ROOKTRACE</h1>
   <p><strong>Design and Development of a Web-Based Honeypot for Cyber Attack Detection and Attacker Behavior Analysis</strong></p>
-  <p><em>BCA Major Project — JECRC University</em></p>
+  
 </div>
 
 ---
